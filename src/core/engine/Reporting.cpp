@@ -63,9 +63,9 @@ ReportOutput FinalizeAndReport(
     ctx.raw_channels = reporting_params.raw_channels;
     ctx.plot_format = reporting_params.plot_format;
     
-    // TODO: Populate ctx.user_csv_filename and ctx.user_print_patches_filename if needed.
-    // This would require adding them to ReportingParameters as well.
-    // For now, they default to empty, letting the Factory use standard names.
+    // CSV filename requested with --output-file (empty = default generated name).
+    ctx.user_csv_filename = reporting_params.user_csv_filename;
+    // TODO: Populate ctx.user_print_patches_filename if needed.
 
     // --- Generate CSV Report using Factory ---
     log_stream << "\n--- " << _("Dynamic Range Results") << " ---" << std::endl;

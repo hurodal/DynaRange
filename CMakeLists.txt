@@ -5,7 +5,11 @@ cmake_minimum_required(VERSION 3.16)
 project(dynaRange CXX)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 set(PROJECT_VERSION "1.1.1")
-cmake_policy(SET CMP0177 NEW)
+# CMP0177 (install() DESTINATION normalization) only exists since CMake 3.31.
+# Guard it so older CMake versions (e.g. 3.28 on Ubuntu 24.04) can still configure.
+if(POLICY CMP0177)
+    cmake_policy(SET CMP0177 NEW)
+endif()
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_definitions(-DNOMINMAX -D_USE_MATH_DEFINES)

@@ -41,6 +41,9 @@ struct ReportingParameters {
     std::string gui_manual_camera_name;
     bool gui_use_exif_camera_name;
     bool gui_use_camera_suffix;
+    /// @brief CSV filename requested with --output-file (filename only, the directory
+    /// is resolved by PathManager). Empty to use the default generated name.
+    std::string user_csv_filename;
 };
 /**
  * @struct ReportOutput

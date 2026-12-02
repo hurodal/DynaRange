@@ -143,7 +143,11 @@ ReportOutput RunDynamicRangeAnalysis(ProgramOptions& opts, std::ostream& log_str
         // Copiar los flags de la GUI/CLI desde opts a reporting_params
         .gui_manual_camera_name = opts.gui_manual_camera_name,
         .gui_use_exif_camera_name = opts.gui_use_exif_camera_name,
-        .gui_use_camera_suffix = opts.gui_use_camera_suffix
+        .gui_use_camera_suffix = opts.gui_use_camera_suffix,
+        // Honour --output-file: pass only the filename, PathManager already took the directory.
+        .user_csv_filename = (opts.output_filename != DEFAULT_OUTPUT_FILENAME)
+            ? fs::path(opts.output_filename).filename().string()
+            : std::string()
     };
 
     // Call the already modified FinalizeAndReport
